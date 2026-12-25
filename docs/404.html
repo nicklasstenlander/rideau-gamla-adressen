@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Den gamla adressen skickar vidare till rideau.nu med samma sökväg,
+     ?-del och #-del. index.html och 404.html ska vara identiska: 404.html
+     tar hand om alla sökvägar som inte finns som filer här. Delen efter #
+     kan innehålla nycklar till biljetter och inloggning, så sidan laddar
+     inget utifrån och sparar inget. -->
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Rideau har flyttat till rideau.nu</title>
+    <script>
+      var target = 'https://rideau.nu' + location.pathname + location.search + location.hash
+      location.replace(target)
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fafaf8; color: #171717; font: 17px/1.5 system-ui, sans-serif; }
+      main { max-width: 30rem; padding: 32px 24px; }
+      h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; }
+      p { margin: 0 0 12px; }
+      a { color: #243b53; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Rideau har flyttat</h1>
+      <p>Du hittar oss på <a id="link" href="https://rideau.nu/">rideau.nu</a>.</p>
+      <noscript><p>Kom du hit från en länk till en biljett eller en föreställning? Byt ut början av adressen i adressfältet mot rideau.nu och behåll resten.</p></noscript>
+    </main>
+    <script>
+      document.getElementById('link').href = target
+    </script>
+  </body>
+</html>
